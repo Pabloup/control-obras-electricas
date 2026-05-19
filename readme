@@ -1,0 +1,48 @@
+# ⚡ Control de Obras y Gestión Eléctrica
+
+¡Buenas! Este es mi proyecto para digitalizar y ordenar el flujo de trabajo en el rubro eléctrico y la gestión de obras. Nació de una necesidad real, mi cunado es electricista y queria hacer su empresa escalable y dejar de usar el cuaderno de papel y las planillas físicas que se terminan perdiendo o rompiendo, y pasar todo a una aplicación web rápida, segura y fácil de usar desde el celular en el medio de la obra.
+
+¿Qué hace la aplicación?
+
+La app tiene dos perfiles de usuario bien definidos (Administrador y Operario) y resuelve tres problemas principales:
+
+* **Asignación de Tareas y Agenda:** El administrador puede asignarle una labor a un operario para una fecha específica. Al guardarla, la app genera un botón dinámico para **compartir la notificación directo por WhatsApp** con el texto ya armado.
+* **Confirmación en Tiempo Real:** Los operarios entran con su cuenta, ven su agenda del día y pueden tocar un botón de "Confirmar Recepción" que le avisa al administrador al instante cambiando el estado de la tarea.
+* **Parte Diario de Horas (Súper Preciso):** El administrador puede cargar las horas que los operarios meten en diferentes obras durante el mismo día. La app procesa las horas en formato de reloj (ej: `2h 30m`) pero las guarda de forma decimal en la base de datos para no tener errores matemáticos al sumar.
+* **Descarga de Reportes en Excel:** Con un solo clic en el botón naranja, la app consulta la base de datos, agrupa cronológicamente los registros por semanas (calculando subtotales automáticos) y descarga un archivo `.xlsx` real listo para la liquidación del mes.
+
+Tecnologías que usé
+
+Como estoy dando mis primeros pasos en el desarrollo web, decidí enfocarme en dominar las tecnologías nativas y usar servicios de la nube profesionales:
+
+* **Frontend:** HTML5 (Estructura), CSS3 (Diseño responsivo pensado para usar con el pulgar en el celular) y JavaScript Vanilla (Toda la lógica de la app, filtros y cálculos).
+* **Backend y Base de Datos:** **Firebase (v10 Modular)**.
+    * *Firebase Auth:* Para el inicio de sesión seguro de los usuarios.
+    * *Firestore Database:* Para guardar las tareas y los tramos de horas. Usé escuchas en tiempo real (`onSnapshot`) para que los cambios se vean al toque sin tener que recargar la página, y escrituras en lote (`writeBatch`) para subidas más eficientes.
+* **Librerías Externas:** `SheetJS (XLSX)` conectada por CDN para generar y descargar los reportes de Excel directamente desde el navegador del cliente.
+
+Vista previa de la estructura de datos
+
+Para los tramos horarios, armé una lógica en JavaScript que genera una clave por semana (ejemplo: `2026-W11`). Así es como viaja la información estructurada a Firestore:
+
+```json
+{
+  "empleadoId": "usuario@electricidad.com",
+  "fecha": "2026-05-18",
+  "semanaClave": "2026-W21",
+  "lugar": "empresa X",
+  "horas": 3.5,
+  "comentario": "Conexión de tableros seccionales",
+  "timestamp": "2026-05-18T13:30:00Z"
+}
+
+Cómo probarlo en tu compu
+Si te bajás este código y querés probarlo, solo necesitás:
+
+Clonar este repositorio.
+
+Abrir el archivo index.html (podés usar la extensión Live Server en VS Code).
+
+Recordar que para ver las funciones de Administrador tenés que loguearte con el correo admin@electricidad.com y contrasena: richard, y desde el lado del usuario, en el cual cambia la vista del interfaz, correo juan@electricidad.com, contrasena: richard
+
+Este proyecto está en constante evolución a medida que sigo aprendiendo y sumando nuevas herramientas. ¡Cualquier feedback es más que bienvenido! 🚀

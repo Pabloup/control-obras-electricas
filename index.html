@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Eléctrica</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <link rel="icon" type="image/png" sizes="192x192" href="img/electricista.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="img/electricista.png">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="img/electricista.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Control Obras">
+</head>
+<body>
+
+    <div id="app">
+        <h1>⚡ Control de Obras</h1>
+
+        <div id="seccion-login" class="card" style="border-left: 8px solid var(--dark);">
+            <h2>Iniciar Sesión</h2>
+            <input type="email" id="login-email" placeholder="Correo electrónico (ej: juan@electricidad.com)" style="width: 100%; padding: 10px; margin-bottom: 10px; box-sizing: border-box;">
+            <input type="password" id="login-password" placeholder="Contraseña" style="width: 100%; padding: 10px; margin-bottom: 10px; box-sizing: border-box;">
+            <button id="btn-login" style="width: 100%; padding: 10px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">Ingresar</button>
+        </div>
+
+        <div id="contenido-app" style="display: none;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <p>Conectado como: <strong id="usuario-activo">...</strong></p>
+                <button id="btn-logout" style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Cerrar Sesión</button>
+            </div>
+
+            <div id="vista-admin" class="admin-section" style="display: none;">
+                <h2>Asignar Trabajo</h2>
+                <div class="card" style="border-left: 8px solid var(--primary);">
+                    <select id="select-operario">
+                        <option value="juan@electricidad.com">Juan</option>
+                        <option value="pedro@electricidad.com">Pedro</option>
+                        <option value="catriel@electricidad.com">Catriel</option>
+                    </select>
+                    <input type="date" id="fecha-tarea">
+                    <textarea id="descripcion-tarea" placeholder="Descripción de la labor..."></textarea>
+                    <button id="btn-guardar">Guardar</button>
+                    
+                    <div id="contenedor-whatsapp" style="margin-top: 15px; display: none;"></div>
+                </div>
+
+                <h2>Parte Diario de Horas</h2>
+                <div class="card" style="border-left: 8px solid #2ecc71;">
+                    <form id="horas-form">
+                        <label for="horas-operario"><strong>Operario:</strong></label>
+                        <select id="horas-operario">
+                            <option value="juan@electricidad.com">Juan</option>
+                            <option value="pedro@electricidad.com">Pedro</option>
+                            <option value="catriel@electricidad.com">Catriel</option>
+                        </select>
+
+                        <label for="horas-fecha"><strong>Fecha:</strong></label>
+                        <input type="date" id="horas-fecha">
+
+                        <label for="horas-lugar"><strong>Lugar / Obra:</strong></label>
+                        <input type="text" id="horas-lugar" placeholder="Ej: Ceres Tolvas Central">
+
+                        <label for="horas-cantidad"><strong>Horas Trabajadas:</strong></label>
+                        <select id="horas-cantidad">
+                            <option value="1">1h 00m</option>
+                            <option value="1.5">1h 30m</option>
+                            <option value="2">2h 00m</option>
+                            <option value="2.5">2h 30m</option>
+                            <option value="3">3h 00m</option>
+                            <option value="3.5">3h 30m</option>
+                            <option value="4">4h 00m</option>
+                            <option value="4.5">4h 30m</option>
+                            <option value="8">8h 00m</option>
+                            <option value="10">10h 00m</option>
+                            <option value="10.5">10h 30m</option>
+                            <option value="11">11h 00m</option>
+                            <option value="11.5">11h 30m</option>
+                            <option value="12">12h 00m</option>
+                        </select>
+
+                        <label for="horas-comentario"><strong>Comentario:</strong></label>
+                        <input type="text" id="horas-comentario" placeholder="Ej: Cableado de tableros">
+
+                        <button type="button" id="btn-agregar-lista" style="background: #27ae60; margin-top: 10px;">Agregar a la Lista</button>
+                    </form>
+
+                    <div class="table-responsive" style="margin-top: 20px;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                            <thead>
+                                <tr style="background: var(--dark); color: white;">
+                                    <th style="padding: 8px;">Día/Fecha</th>
+                                    <th style="padding: 8px;">Lugar</th>
+                                    <th style="padding: 8px;">Comentario</th>
+                                    <th style="padding: 8px;">Hrs</th>
+                                    <th style="padding: 8px;">X</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-registros">
+                                </tbody>
+                            <tfoot>
+                                <tr style="background: #f1f2f6; font-weight: bold;">
+                                    <td colspan="3" style="padding: 10px; text-align: right;">Subtotal:</td>
+                                    <td id="total-horas-acumuladas" style="padding: 10px; text-align: right;">0h 00m</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button id="btn-guardar-firebase" style="background: #2ecc71;" disabled>Guardar Jornada</button>
+                        <button id="btn-exportar" style="background: #e65100;">Descargar Reporte</button>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Agenda de Trabajos</h2>
+            <div id="lista-trabajos"></div>
+
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

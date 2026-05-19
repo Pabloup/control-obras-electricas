@@ -1,0 +1,79 @@
+:root { 
+    --primary: #f1c40f; 
+    --dark: #2c3e50; 
+    --light: #ecf0f1; 
+}
+        
+body { 
+    font-family: sans-serif; 
+    background: var(--light); 
+    margin: 0; 
+    padding: 15px; 
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; 
+}
+        
+.card { 
+    background: white; 
+    padding: 15px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    margin-bottom: 15px; 
+    border-left: 8px solid #ccc; 
+}
+        
+h2 { 
+    color: var(--dark); 
+    border-bottom: 2px solid var(--primary); 
+    padding-bottom: 5px; 
+}
+        
+select, input, textarea, button { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 8px 0; 
+    border-radius: 5px; 
+    border: 1px solid #ccc; 
+    box-sizing: border-box; 
+    font-size: 16px; 
+}
+        
+button { 
+    background: var(--dark); 
+    color: white; 
+    font-weight: bold; 
+    border: none; 
+    cursor: pointer; 
+    height: 48px; /* Ideal para interactuar con pantallas táctiles */
+}
+
+button:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+}
+        
+.badge { 
+    padding: 5px 10px; 
+    border-radius: 15px; 
+    font-size: 12px; 
+    font-weight: bold; 
+}
+        
+.pendiente { background: #ffeaa7; color: #d35400; }
+.leido { background: #55efc4; color: #00b894; }
+        
+.admin-section { display: none; margin-top: 20px; }
+
+/* Ajustes de tablas dinámicas responsivas */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+table th, table td {
+    text-align: left;
+    min-width: 70px;
+}
